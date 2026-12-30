@@ -1,0 +1,44 @@
+{% extends "preguntas/base.html" %}
+
+{% block title %}Preguntas - La web para preguntas y respuestas{% endblock %}
+
+{% block content %}
+  <section>
+    <h2>Preguntas</h2>
+    {% if preguntas %}
+      <ol>
+        {% for pregunta in preguntas %}
+          <li>
+            {% if user.is_authenticated %}
+              <a href="{% url 'mostrar_pregunta' id_pregunta=pregunta.id %}">
+                <strong>{{ pregunta.titulo }}</strong>
+              </a>
+            {% else %}
+              <strong>{{ pregunta.titulo }}</strong>
+            {% endif %}
+            <br>
+            <small>
+              Autor: {{ pregunta.autor }} |
+              Fecha: {{ pregunta.fecha|date:"d/m/Y H:i" }} |
+              Respuestas: {{ pregunta.num_respuestas }}
+            </small>
+          </li>
+        {% endfor %}
+      </ol>
+    {% else %}
+      <p>Todavía no hay preguntas publicadas.</p>
+    {% endif %}
+  </section>
+
+  {% if user.is_authenticated %}
+    <hr>
+    <section>
+      <h2>Nueva pregunta</h2>
+      <form method="post" action="{% url 'main_window' %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn">Publicar pregunta</button>
+      </form>
+    </section>
+  {% endif %}
+{% endblock %}

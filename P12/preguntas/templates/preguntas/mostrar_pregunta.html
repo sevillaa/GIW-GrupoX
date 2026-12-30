@@ -1,0 +1,48 @@
+{% extends "preguntas/base.html" %}
+
+{% block title %}{{ pregunta.titulo }} - La web para preguntas y respuestas{% endblock %}
+
+{% block content %}
+  <article>
+    <h2>{{ pregunta.titulo }}</h2>
+    <p>
+      <small>
+        Autor: {{ pregunta.autor }} |
+        Fecha: {{ pregunta.fecha|date:"d/m/Y H:i" }}
+      </small>
+    </p>
+    <p class="texto-usuario">{{ pregunta.texto }}</p>
+  </article>
+
+  <hr>
+
+  <section>
+    <h3>Respuestas</h3>
+    {% if respuestas %}
+      <ol>
+        {% for respuesta in respuestas %}
+          <li>
+            <p class="texto-usuario">{{ respuesta.texto }}</p>
+            <small>
+              Autor: {{ respuesta.autor }} |
+              Fecha: {{ respuesta.fecha|date:"d/m/Y H:i" }}
+            </small>
+          </li>
+        {% endfor %}
+      </ol>
+    {% else %}
+      <p>Todavía no hay respuestas para esta pregunta.</p>
+    {% endif %}
+  </section>
+
+  <hr>
+
+  <section>
+    <h3>Añadir respuesta</h3>
+    <form method="post" action="{% url 'add_respuesta' id_pregunta=pregunta.id %}">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn">Publicar respuesta</button>
+    </form>
+  </section>
+{% endblock %}
